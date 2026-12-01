@@ -2,7 +2,18 @@
 
 A small open model that picks and sequences tools, scored on a deterministic desk it has not memorized, with an explicit stagnation metric.
 
-The sandbox and the gold tasks live here. Training is a later notebook, started only after an explicit go-ahead.
+The sandbox, the gold tasks, the baselines and a QLoRA run of Qwen3-1.7B live here.
+
+## Status
+
+Experiment complete (November 2026). Transfer split, 8 tasks that use tools never seen in training ([full report](docs/REPORT.md)):
+
+| method | exact match | stagnation | tool errors | calls per task |
+|---|---|---|---|---|
+| keyword baseline | 1.000 | 0.000 | 0.000 | 3.38 |
+| QLoRA Qwen3-1.7B (greedy) | 0.000 | 0.500 | 6.125 | 6.62 |
+
+A keyword baseline solves every transfer task, so this split is too easy to separate methods. The short QLoRA run (24 steps) does not transfer and repeats failed calls. Harder transfer tasks are the natural next step.
 
 ## Run the checks
 
