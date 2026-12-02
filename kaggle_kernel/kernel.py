@@ -9,7 +9,7 @@ import tarfile
 import time
 from pathlib import Path
 
-REPO = "https://github.com/vqlentinn/slm-tool-router.git"
+REPO = "https://github.com/valentinproux/slm-tool-router.git"
 REF = os.environ.get("REPO_REF", "main")
 WORKDIR = Path("/kaggle/working/slm-tool-router")
 SCRIPT_DIR = Path(__file__).resolve().parent
